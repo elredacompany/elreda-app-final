@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة الرضا للدهانات والديكور — تحميل التطبيق الذكي وديكورات 2026–2027</title>
+  <meta name="description" content="تنفيذ وتجديد كافة أعمال الدهانات والديكورات، حاسبة المواد الهندسية، كتالوج ألوان جوتن 2027، ومعرض ديكورات الرضا." />
+  <meta property="og:title" content="شركة الرضا للدهانات والديكور" />
+  <meta property="og:description" content="شاهد أحدث تصاميم ديكورات الرضا 2026–2027 وحمّل التطبيق الرسمي." />
+  <meta property="og:image" content="/assets/aistudio/alreda_app_icon_512_bb62a0ef.png" />
+  <style>
+    :root {
+      --copper: #8d4c21;
+      --copper-light: #c87a3e;
+      --cream: #faf6f1;
+      --cream-chip: #f5ece2;
+      --bg: #ffffff;
+      --border: #e8dfd7;
+      --ink: #1d1916;
+      --muted: #61564e;
+      --emerald: #137333;
+      --emerald-bg: #e6f4ea;
+      --wa: #1b8a4b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, #ffffff 340px);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .header-card {
+      background: #fff;
+      border: 1px solid rgba(200, 122, 62, 0.35);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 8px 26px rgba(29, 25, 22, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(200, 122, 62, 0.4);
+      object-fit: cover;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--cream-chip);
+      color: var(--copper);
+      border: 1px solid rgba(200, 122, 62, 0.35);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.35;
+    }
+    .brand-en {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      color: var(--copper-light);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tagline {
+      background: var(--cream);
+      border: 1px solid rgba(200, 122, 62, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .spotlight-card {
+      background: #fff;
+      border: 1.5px solid rgba(200, 122, 62, 0.45);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(141, 76, 33, 0.08);
+      display: none;
+    }
+    .spotlight-card.visible {
+      display: block;
+    }
+    .spotlight-media {
+      position: relative;
+      background: #f5f1ec;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spotlight-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .spotlight-swatch {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .spotlight-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--copper);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid rgba(200, 122, 62, 0.4);
+    }
+    .spotlight-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .spotlight-body h2 {
+      margin: 0;
+      font-size: 1.22rem;
+    }
+    .spec-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .spec-code {
+      color: var(--copper);
+      font-weight: 800;
+    }
+    .cta-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 6px 22px rgba(29, 25, 22, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .os-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      flex: 1 1 220px;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--copper), var(--copper-light));
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(141, 76, 33, 0.24);
+    }
+    .btn-outline-copper {
+      border-color: var(--copper);
+      color: var(--copper);
+      background: var(--cream);
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+    }
+    .qr-box {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      background: var(--cream);
+      border: 1px solid rgba(200, 122, 62, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      flex-wrap: wrap;
+    }
+    .qr-box.visible {
+      display: flex;
+    }
+    #qrCanvas {
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .status-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #f8f6f3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: none;
+    }
+    .status-note.visible {
+      display: block;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .service-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--copper);
+    }
+    .service-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    .footer a {
+      color: var(--copper);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="header-card">
+      <div class="brand-row">
+        <img class="logo" src="/assets/aistudio/alreda_app_icon_512_bb62a0ef.png" alt="شعار شركة الرضا للدهانات والديكور" />
+        <div>
+          <span class="badge">شغل محترف ومضمون منذ أكثر من 15 عاماً</span>
+          <h1>شركة الرضا للدهانات والديكور</h1>
+          <div class="brand-en">AL REDA PAINTS &amp; DECOR</div>
+        </div>
+      </div>
+      <p class="tagline">
+        تنفيذ وتجديد كافة أعمال الدهانات والديكورات، بدءاً من إحياء الكلاسيكيات العريقة وصولاً إلى أحدث صيحات التصميم العصري بأعلى معايير الجودة.
+      </p>
+    </section>
+
+    <!-- Dynamic Design / Color Preview Card (Shown for deep / share links) -->
+    <section class="spotlight-card" id="spotlightCard">
+      <div class="spotlight-media">
+        <img id="spotlightImg" src="/assets/aistudio/alreda_app_icon_512_bb62a0ef.png" alt="معاينة التصميم" />
+        <div class="spotlight-swatch" id="spotlightSwatch">
+          <span id="spotlightSwatchLabel" style="background: rgba(255,255,255,0.92); padding: 8px 18px; border-radius: 999px;"></span>
+        </div>
+        <span class="spotlight-pill" id="spotlightBadge">ديكورات الرضا 2026–2027</span>
+      </div>
+      <div class="spotlight-body">
+        <h2 id="spotlightTitle">تصميم مختار من شركة الرضا</h2>
+        <p id="spotlightDesc" style="margin:0; color: var(--muted); font-size: 0.92rem;"></p>
+        <div class="spec-box" id="spotlightSpecBox"></div>
+      </div>
+    </section>
+
+    <!-- Smart OS-Aware Download & Open Section -->
+    <section class="cta-card">
+      <span class="os-pill" id="osPill">جاري تجهيز رابط التحميل المناسب لجهازك...</span>
+      <div>
+        <h2 style="margin:0 0 6px; font-size:1.18rem;" id="ctaHeading">افتح التطبيق أو حمّله من المتجر الرسمي</h2>
+        <p style="margin:0; color: var(--muted); font-size: 0.92rem;" id="ctaSubheading">
+          إذا كان التطبيق مثبتاً على هاتفك فسيتم فتحه مباشرة على التصميم المحدد، وإلا سينقلك للمتجر الرسمي مع حفظ التصميم لفتحه فور التثبيت.
+        </p>
+      </div>
+
+      <div class="btn-row" id="ctaButtonsRow">
+        <a id="primaryDownloadBtn" class="btn btn-primary" href="#" rel="noopener">
+          تحميل التطبيق الآن
+        </a>
+        <a id="openInAppBtn" class="btn btn-outline-copper" href="#">
+          فتح التصميم داخل التطبيق
+        </a>
+      </div>
+
+      <div class="btn-row" id="secondaryStoreRow" style="display:none;">
+        <a id="desktopAndroidBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          Google Play (أندرويد)
+        </a>
+        <a id="desktopIosBtn" class="btn btn-outline-copper" href="#">
+          App Store (آيفون / آيباد)
+        </a>
+      </div>
+
+      <div class="qr-box" id="qrBox">
+        <canvas id="qrCanvas" width="176" height="176" aria-label="رمز QR لتحميل التطبيق"></canvas>
+        <div style="flex:1; min-width: 220px;">
+          <h3 style="margin:0 0 4px; color: var(--copper);">امسح رمز QR من هاتفك</h3>
+          <p style="margin:0; font-size: 0.9rem; color: var(--muted);">
+            وجّه كاميرا هاتفك نحو الرمز للانتقال فوراً إلى المتجر الرسمي وفتح التصميم المختار داخل تطبيق شركة الرضا.
+          </p>
+        </div>
+      </div>
+
+      <div class="status-note" id="statusNote"></div>
+    </section>
+
+    <!-- Company Services Summary -->
+    <section class="services-grid">
+      <div class="service-card">
+        <h3>كتالوج ألوان جوتن + 2027</h3>
+        <p>تصفح مئات درجات جوتن الأصلية ومجموعة Journeys 2027 مع معاينة فورية وطلب معاينة بنفس الكود.</p>
+      </div>
+      <div class="service-card">
+        <h3>حاسبة المواد الهندسية</h3>
+        <p>احسب كميات الدهان والمعجون والسيلر بدقة للباقات: الاقتصادي واللوكس والسوبر لوكس مع استبعاد حوائط المطبخ والحمام.</p>
+      </div>
+      <div class="service-card">
+        <h3>ديكورات الرضا 2026–2027</h3>
+        <p>تنفيذ بديل الخشب WPC وبديل الرخام UV وشيبورد MDF بأعلى جودة وعقد رسمي يضمن حقوقك.</p>
+      </div>
+      <div class="service-card">
+        <h3>المستشار الذكي للدهانات</h3>
+        <p>اسأل الذكاء الاصطناعي عن تنسيق الألوان وكميات التأسيس والباقة الأنسب لمساحة شقتك.</p>
+      </div>
+    </section>
+
+    <!-- Official Direct Contact -->
+    <section class="cta-card">
+      <h2 style="margin:0; font-size:1.1rem;">تواصل مباشرة مع شركة الرضا أو احجز معاينة مجانية</h2>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="https://wa.me/201115134295" target="_blank" rel="noopener">
+          تواصل عبر واتساب (01115134295)
+        </a>
+        <a class="btn" href="tel:01115134295">
+          اتصال مباشر: 01115134295
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      شركة الرضا للدهانات والديكور — التجمع الخامس والقاهرة الجديدة والشيخ زايد •
+      <a href="/admin.html">لوحة تحليلات الانتشار والحملات</a>
+    </footer>
+  </main>
+
+  <script>
+    // Self-contained QR Code Encoder (ISO/IEC 18004 Byte Mode, EC Level L/M) for Desktop View
+    (function (global) {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = v;
+        EXP[i + 255] = v;
+        LOG[v] = i;
+        v = (v << 1) ^ (v & 0x80 ? 0x11d : 0);
+      }
+      function gfMul(a, b) {
+        return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+      function polyMul(p, q) {
+        const res = new Uint8Array(p.length + q.length - 1);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) {
+            res[i + j] ^= gfMul(p[i], q[j]);
+          }
+        }
+        return res;
+      }
+      function ecPoly(degree) {
+        let g = new Uint8Array([1]);
+        for (let i = 0; i < degree; i++) {
+          g = polyMul(g, new Uint8Array([1, EXP[i]]));
+        }
+        return g;
+      }
+      function ecCompute(data, ecLen) {
+        const gen = ecPoly(ecLen);
+        const buf = new Uint8Array(data.length + ecLen);
+        buf.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = buf[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              buf[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return buf.slice(data.length);
+      }
+      // Capacities for Error Correction Level L: [version, dataCodewords, ecCodewordsPerBlock, numBlocks, alignPositions]
+      const VERSIONS = [
+        [2, 34, 10, 1, [6, 18]],
+        [3, 55, 15, 1, [6, 22]],
+        [4, 80, 20, 1, [6, 26]],
+        [5, 108, 26, 1, [6, 30]],
+        [6, 136, 18, 2, [6, 34]],
+        [7, 156, 20, 2, [6, 22, 38]]
+      ];
+      function formatBits(mask) {
+        // EC level L = 01
+        const data = (0b01 << 3) | mask;
+        let rem = data << 10;
+        const gen = 0b10100110111;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >> i) & 1) rem ^= gen << (i - 10);
+        }
+        return ((data << 10) | rem) ^ 0b101010000010010;
+      }
+      function encodeQR(text) {
+        const bytes = new TextEncoder().encode(text);
+        const spec = VERSIONS.find((s) => bytes.length + 2 <= s[1]) || VERSIONS[VERSIONS.length - 1];
+        const [ver, totalDataBytes, ecPerBlock, blocks, align] = spec;
+        const size = ver * 4 + 17;
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, 8);
+        for (let b of bytes) pushBits(b, 8);
+        const capBits = totalDataBytes * 8;
+        for (let i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (bits.length < capBits) {
+          pushBits(pads[pIdx++ % 2], 8);
+        }
+        const dataCW = new Uint8Array(totalDataBytes);
+        for (let i = 0; i < totalDataBytes; i++) {
+          let vByte = 0;
+          for (let b = 0; b < 8; b++) vByte = (vByte << 1) | bits[i * 8 + b];
+          dataCW[i] = vByte;
+        }
+
+        const blockLen = Math.floor(totalDataBytes / blocks);
+        const dataBlocks = [];
+        const ecBlocks = [];
+        for (let b = 0; b < blocks; b++) {
+          const slice = dataCW.slice(b * blockLen, (b + 1) * blockLen);
+          dataBlocks.push(slice);
+          ecBlocks.push(ecCompute(slice, ecPerBlock));
+        }
+        const interleaved = [];
+        for (let i = 0; i < blockLen; i++) {
+          for (let b = 0; b < blocks; b++) interleaved.push(dataBlocks[b][i]);
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < blocks; b++) interleaved.push(ecBlocks[b][i]);
+        }
+
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, val) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            grid[r][c] = val ? 1 : 0;
+            isFunc[r][c] = 1;
+          }
+        };
+        const drawFinder = (tr, tc) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = tr + dr, c = tc + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inSquare && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFunc(r, c, dark ? 1 : 0);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0 ? 1 : 0);
+          setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+        }
+        for (let r of align) {
+          for (let c of align) {
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFunc(r + dr, c + dc, dark ? 1 : 0);
+              }
+            }
+          }
+        }
+        // Reserve format strips
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            setFunc(8, i, 0);
+            setFunc(i, 8, 0);
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, 0);
+          if (i < 7) setFunc(size - 1 - i, 8, 0);
+        }
+        setFunc(size - 8, 8, 1);
+
+        // Place data bits (mask 0: (r + c) % 2 === 0)
+        const mask = 0;
+        const stream = [];
+        for (let byte of interleaved) {
+          for (let b = 7; b >= 0; b--) stream.push((byte >> b) & 1);
+        }
+        let bitIdx = 0;
+        let up = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!isFunc[r][c]) {
+                let b = bitIdx < stream.length ? stream[bitIdx++] : 0;
+                if ((r + c) % 2 === 0) b ^= 1;
+                grid[r][c] = b;
+              }
+            }
+          }
+          up = !up;
+        }
+        const fBits = formatBits(mask);
+        for (let i = 0; i < 15; i++) {
+          const bit = (fBits >> (14 - i)) & 1;
+          if (i < 6) grid[8][i] = bit;
+          else if (i === 6) grid[8][7] = bit;
+          else if (i === 7) grid[8][8] = bit;
+          else if (i === 8) grid[7][8] = bit;
+          else grid[14 - i][8] = bit;
+
+          if (i < 7) grid[size - 1 - i][8] = bit;
+          else grid[8][size - 15 + i] = bit;
+        }
+        return grid;
+      }
+      global.renderSmartQrCanvas = function (canvas, text) {
+        if (!canvas || !canvas.getContext) return;
+        const matrix = encodeQR(text);
+        const n = matrix.length;
+        const quiet = 2;
+        const scale = Math.max(3, Math.floor(canvas.width / (n + quiet * 2)));
+        const dim = (n + quiet * 2) * scale;
+        canvas.width = dim;
+        canvas.height = dim;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, dim, dim);
+        ctx.fillStyle = "#1d1916";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      };
+    })(window);
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const ANDROID_PACKAGE_ID = "com.aistudio.elredapaints.xkqmvz";
+    const APPLE_APP_STORE_ID = "YOUR_APPLE_APP_STORE_ID";
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD-mxhNQ7wHaqMj4CCBXFRF8sVBgMBph2Y",
+      authDomain: "elreda-paints.firebaseapp.com",
+      projectId: "elreda-paints",
+      storageBucket: "elreda-paints.firebasestorage.app",
+      appId: "1:939508204520:web:7e03fd4afa82a8577c9a5d"
+    };
+    const FIRESTORE_DATABASE_ID = "(default)";
+
+    const CURATED_DESIGNS = {
+      "chipboard-reda-cropped-2026": {
+        title: "شيبورد - تنفيذ الرضا للدهانات والديكورات",
+        description: "ألواح وتجاليد شيبورد و MDF فاخرة معالجة بأعلى دقة.",
+        colorCode: "شيبورد - تنفيذ الرضا",
+        imageUrl: "/assets/aistudio/alreda_app_icon_512_bb62a0ef.png"
+      },
+      "paint-reception-reda-real-2026": {
+        title: "ريسبشن - تنفيذ الرضا للدهانات والديكورات",
+        description: "دهان جوتن فاخر تشطيب ريسبشن راقي وديكورات حديثة.",
+        colorCode: "تشطيب ريسبشن - الرضا",
+        imageUrl: "https://i.ibb.co/23Qkzysj/FB-IMG-1787523728081.jpg"
+      },
+      "wood-marble-combo-reda-1": {
+        title: "شغل بديل خشب ورخام - الرضا",
+        description: "شرائح بديل خشب تركي مضلع مع تكسيات ألواح بديل رخام إسباني.",
+        colorCode: "بديل خشب ورخام مدمج",
+        imageUrl: "https://i.ibb.co/hNRrqPW/file-000000008784720c84743871b47e1fe7.jpg"
+      },
+      "paint-reception-breeze-0552": {
+        title: "ريسبشن بلون البريز",
+        description: "دهان جوتن فينوماستيك - بريز Breeze 0552.",
+        colorCode: "0552 Breeze",
+        imageUrl: "https://i.ibb.co/Zp4V3zNJ/FB-IMG-1787873473975.jpg"
+      },
+      "paint-breeze-finish-0552": {
+        title: "دهان بلون بريز - تشطيب",
+        description: "دهان جوتن فينوماستيك - بريز Breeze 0552.",
+        colorCode: "0552 Breeze",
+        imageUrl: "https://i.ibb.co/fWDxSQT/FB-IMG-1789421808555.jpg"
+      },
+      "paint-wood-stone-combo-reda": {
+        title: "ريسبشن يجمع بين دفء الدهانات وفخامة بديل الخشب والحجر",
+        description: "دهان جوتن راقي مع تكسيات بديل خشب WPC وبديل حجر ديكوري.",
+        colorCode: "توليفة دهانات وخشب وحجر",
+        imageUrl: "https://i.ibb.co/WNtQdHRL/FB-IMG-1787469680067.jpg"
+      },
+      "paint-room-breeze-0552": {
+        title: "غرفة بلون البريز - كود 0552",
+        description: "دهان جوتن فينوماستيك - بريز Breeze 0552.",
+        colorCode: "0552 Breeze",
+        imageUrl: "https://i.ibb.co/4nJRhnGD/FB-IMG-1787523645389.jpg"
+      },
+      "paint-screen-elegance-reda": {
+        title: "شاشة تتحدث عن الجمال والبساطة",
+        description: "دهان جوتن فاخر بتشطيب ناعم يبرز فخامة وبساطة جدار الشاشة.",
+        colorCode: "Jotun Decor Touch",
+        imageUrl: "https://i.ibb.co/Q7BgFDjp/FB-IMG-1781183577954.jpg"
+      },
+      "wood-warmth-elegance-reda": {
+        title: "لمسة دفء وأناقة مع بديل الخشب",
+        description: "شرائح بديل خشب تركي ديكوري عالي الجودة مضاد للرطوبة والحرارة.",
+        colorCode: "Natural Warm Wood WPC",
+        imageUrl: "https://i.ibb.co/MxRwFx4w/FB-IMG-1787469646358.jpg"
+      }
+    };
+
+    const CURATED_COLORS = {
+      "1519": { nameAr: "فانيليا لاتيه", nameEn: "Vanilla Latte", hex: "#E5DAC8", imageUrl: "https://i.ibb.co/DDxfGHhq/IMG-20261104-WA0103.jpg" },
+      "0552": { nameAr: "بريز", nameEn: "Breeze", hex: "#E2DBD1", imageUrl: "https://i.ibb.co/KcxrrzQF/IMG-20261104-WA0116.jpg" },
+      "10341": { nameAr: "لايمستون", nameEn: "Limestone", hex: "#D9D3C7", imageUrl: "" },
+      "1624": { nameAr: "سكاي لايت", nameEn: "Skylight", hex: "#F2F1E8", imageUrl: "https://i.ibb.co/VYmvm3VG/IMG-20261103-030742.png" },
+      "9918": { nameAr: "كلاسيك وايت", nameEn: "Classic White", hex: "#F0EFEA", imageUrl: "https://i.ibb.co/FLGJYVdS/IMG-20261103-030047.png" }
+    };
+
+    function sanitizeId(raw) {
+      const s = (raw || "").trim();
+      return /^[a-zA-Z0-9_-]{1,128}$/.test(s) ? s : "";
+    }
+
+    function normalizeSource(raw, queryStr) {
+      const clean = (raw || "").trim().toLowerCase();
+      const q = (queryStr || "").toLowerCase();
+      if (["wa", "whatsapp", "whats_app"].includes(clean)) return { key: "whatsapp", field: "sourceWhatsapp" };
+      if (["fb", "facebook", "meta", "fbads"].includes(clean) || q.includes("fbclid=")) return { key: "facebook", field: "sourceFacebook" };
+      if (["ig", "instagram", "insta"].includes(clean)) return { key: "instagram", field: "sourceInstagram" };
+      if (["tt", "tiktok", "tik_tok"].includes(clean) || q.includes("ttclid=")) return { key: "tiktok", field: "sourceTiktok" };
+      if (["google", "gads", "google_ads", "adwords", "search"].includes(clean) || q.includes("gclid=")) return { key: "google", field: "sourceGoogle" };
+      if (["share", "app_share", "referral", "invite"].includes(clean)) return { key: "share", field: "sourceShare" };
+      return { key: "web", field: "sourceWeb" };
+    }
+
+    function parseIncomingParams() {
+      const u = new URL(window.location.href);
+      const q = u.searchParams;
+      const segments = u.pathname.split("/").filter(Boolean);
+      let designId = sanitizeId(q.get("design") || q.get("designId") || q.get("id"));
+      let colorCode = sanitizeId(q.get("color") || q.get("colorCode"));
+      if (segments.length >= 2) {
+        const prefix = segments[0].toLowerCase();
+        if ((prefix === "d" || prefix === "design") && !designId) designId = sanitizeId(segments[1]);
+        if (prefix === "color" && !colorCode) colorCode = sanitizeId(segments[1]);
+      }
+      const shareId = sanitizeId(q.get("shareId") || q.get("sh") || q.get("refId"));
+      const srcInfo = normalizeSource(q.get("src") || q.get("utm_source") || q.get("source") || q.get("ref"), u.search);
+      return { designId, colorCode, shareId, source: srcInfo };
+    }
+
+    function detectOS() {
+      const ua = navigator.userAgent || "";
+      if (/android/i.test(ua)) return "android";
+      if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+      return "desktop";
+    }
+
+    function buildPlayStoreUrl(parsed) {
+      const refParams = new URLSearchParams();
+      refParams.set("src", parsed.source.key);
+      if (parsed.designId) refParams.set("designId", parsed.designId);
+      if (parsed.colorCode) refParams.set("colorCode", parsed.colorCode);
+      if (parsed.shareId) refParams.set("shareId", parsed.shareId);
+      return `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE_ID}&referrer=${encodeURIComponent(refParams.toString())}`;
+    }
+
+    function buildAppCustomSchemeUrl(parsed) {
+      const params = new URLSearchParams();
+      params.set("src", parsed.source.key);
+      if (parsed.shareId) params.set("shareId", parsed.shareId);
+      if (parsed.designId) {
+        return `elreda://d/${encodeURIComponent(parsed.designId)}?${params.toString()}`;
+      }
+      if (parsed.colorCode) {
+        return `elreda://color/${encodeURIComponent(parsed.colorCode)}?${params.toString()}`;
+      }
+      return `elreda://open?${params.toString()}`;
+    }
+
+    function buildAppleStoreUrl() {
+      if (!APPLE_APP_STORE_ID || APPLE_APP_STORE_ID === "YOUR_APPLE_APP_STORE_ID") {
+        return null;
+      }
+      return `https://apps.apple.com/app/id${APPLE_APP_STORE_ID}`;
+    }
+
+    const parsed = parseIncomingParams();
+    const os = detectOS();
+    const playStoreUrl = buildPlayStoreUrl(parsed);
+    const appSchemeUrl = buildAppCustomSchemeUrl(parsed);
+    const appleStoreUrl = buildAppleStoreUrl();
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+
+    function showStatus(msg) {
+      const box = document.getElementById("statusNote");
+      box.textContent = msg;
+      box.classList.add("visible");
+    }
+
+    function renderSpotlightCard({ title, description, badge, specText, imageUrl, swatchHex, swatchLabel }) {
+      const card = document.getElementById("spotlightCard");
+      const img = document.getElementById("spotlightImg");
+      const swatch = document.getElementById("spotlightSwatch");
+      document.getElementById("spotlightTitle").textContent = title;
+      document.getElementById("spotlightDesc").textContent = description || "";
+      document.getElementById("spotlightBadge").textContent = badge;
+      document.getElementById("spotlightSpecBox").innerHTML = specText;
+      if (imageUrl) {
+        img.src = imageUrl;
+        img.style.display = "block";
+        swatch.style.display = "none";
+      } else {
+        img.style.display = "none";
+        swatch.style.background = swatchHex || "#e2dbd1";
+        swatch.style.display = "flex";
+        document.getElementById("spotlightSwatchLabel").textContent = swatchLabel || "";
+      }
+      card.classList.add("visible");
+    }
+
+    async function loadDesignOrColorPreview() {
+      if (parsed.designId) {
+        let item = CURATED_DESIGNS[parsed.designId] || null;
+        try {
+          const snap = await getDoc(doc(db, "portfolio", parsed.designId));
+          if (snap.exists()) {
+            const d = snap.data();
+            item = {
+              title: d.title || (item && item.title) || "تصميم من ديكورات الرضا",
+              description: d.description || (item && item.description) || "",
+              colorCode: d.colorCode || (item && item.colorCode) || "",
+              materialName: d.materialName || "",
+              imageUrl: d.imageUrl || (item && item.imageUrl) || "/assets/aistudio/alreda_app_icon_512_bb62a0ef.png"
+            };
+          }
+        } catch (_) {}
+
+        const fallbackItem = item || {
+          title: "تصميم من ديكورات الرضا 2026–2027",
+          description: "حمل تطبيق شركة الرضا للدهانات والديكور لاستعراض هذا التصميم وطلب تنفيذ مماثل.",
+          colorCode: parsed.designId,
+          imageUrl: "/assets/aistudio/alreda_app_icon_512_bb62a0ef.png"
+        };
+        renderSpotlightCard({
+          title: fallbackItem.title,
+          description: fallbackItem.description,
+          badge: "ديكورات الرضا 2026–2027",
+          specText: `<span class="spec-code">التفاصيل / الكود:</span> ${fallbackItem.colorCode || "معرض الرضا"}`,
+          imageUrl: fallbackItem.imageUrl
+        });
+      } else if (parsed.colorCode) {
+        let c = CURATED_COLORS[parsed.colorCode] || null;
+        try {
+          const snap = await getDoc(doc(db, "jotun_colors", `jotun_${parsed.colorCode}`));
+          if (snap.exists()) {
+            const d = snap.data();
+            c = {
+              nameAr: d.nameAr || (c && c.nameAr) || `جوتن ${parsed.colorCode}`,
+              nameEn: d.nameEn || (c && c.nameEn) || parsed.colorCode,
+              hex: d.hex || (c && c.hex) || "#E2DBD1",
+              imageUrl: d.imageUrl || (c && c.imageUrl) || ""
+            };
+          }
+        } catch (_) {}
+
+        const title = c ? `جوتن ${c.nameAr} (${c.nameEn})` : `لون جوتن كود ${parsed.colorCode}`;
+        renderSpotlightCard({
+          title,
+          description: "لون معتمد من كتالوج جوتن داخل تطبيق شركة الرضا للدهانات والديكور.",
+          badge: `JOTUN ${parsed.colorCode}`,
+          specText: `<span class="spec-code">كود اللون:</span> ${parsed.colorCode}`,
+          imageUrl: c && c.imageUrl ? c.imageUrl : "",
+          swatchHex: c ? c.hex : "#E2DBD1",
+          swatchLabel: title
+        });
+      }
+    }
+
+    function configureDeviceUI() {
+      const osPill = document.getElementById("osPill");
+      const primaryBtn = document.getElementById("primaryDownloadBtn");
+      const openBtn = document.getElementById("openInAppBtn");
+      const secondaryRow = document.getElementById("secondaryStoreRow");
+      const qrBox = document.getElementById("qrBox");
+
+      openBtn.href = appSchemeUrl;
+
+      if (os === "android") {
+        osPill.textContent = "تم التعرف على جهاز أندرويد ✓";
+        primaryBtn.textContent = "تحميل التطبيق الآن من Google Play";
+        primaryBtn.href = playStoreUrl;
+        primaryBtn.addEventListener("click", () => trackDownloadClick("android"));
+
+        if (parsed.designId || parsed.colorCode) {
+          // Non-blocking custom scheme probe when deep link target was explicitly shared
+          setTimeout(() => {
+            try {
+              const probe = document.createElement("iframe");
+              probe.style.display = "none";
+              probe.src = appSchemeUrl;
+              document.body.appendChild(probe);
+              setTimeout(() => probe.remove(), 1200);
+            } catch (_) {}
+          }, 250);
+        }
+      } else if (os === "ios") {
+        osPill.textContent = "تم التعرف على جهاز آيفون / آيباد ✓";
+        primaryBtn.textContent = "تحميل التطبيق من App Store";
+        primaryBtn.href = appleStoreUrl || "#ios-store";
+        primaryBtn.addEventListener("click", (ev) => {
+          trackDownloadClick("ios");
+          if (!appleStoreUrl) {
+            ev.preventDefault();
+            showStatus("إصدار App Store لنظام iOS قيد المراجعة والنشر. يمكنك حالياً التواصل معنا مباشرة على واتساب أو استخدام هاتف أندرويد.");
+          }
+        });
+      } else {
+        osPill.textContent = "أنت تتصفح من الكمبيوتر — امسح QR بهاتفك";
+        document.getElementById("ctaButtonsRow").style.display = "none";
+        secondaryRow.style.display = "flex";
+        qrBox.classList.add("visible");
+
+        const deskPlay = document.getElementById("desktopAndroidBtn");
+        const deskIos = document.getElementById("desktopIosBtn");
+        deskPlay.href = playStoreUrl;
+        deskPlay.addEventListener("click", () => trackDownloadClick("android"));
+        deskIos.href = appleStoreUrl || "#ios-store";
+        deskIos.addEventListener("click", (ev) => {
+          trackDownloadClick("ios");
+          if (!appleStoreUrl) {
+            ev.preventDefault();
+            showStatus("إصدار App Store قيد الإدراج. رابط Google Play الرسمي متاح للتحميل الفوري.");
+          }
+        });
+        window.renderSmartQrCanvas(document.getElementById("qrCanvas"), window.location.href);
+      }
+    }
+
+    async function trackLandingVisit() {
+      try {
+        const visitorKey = "elreda_landing_visitor_id";
+        const isFirstVisitor = !localStorage.getItem(visitorKey);
+        if (isFirstVisitor) {
+          localStorage.setItem(visitorKey, "v_" + Date.now());
+        }
+        const update = {
+          landingVisits: increment(1),
+          updatedAt: serverTimestamp()
+        };
+        update[parsed.source.field] = increment(1);
+        if (isFirstVisitor) {
+          update.uniqueLandingVisitors = increment(1);
+        }
+        if (os === "desktop") {
+          update.desktopViews = increment(1);
+        }
+        await setDoc(doc(db, "growth_stats", "summary"), update, { merge: true });
+      } catch (e) {
+        console.warn("Landing visit tracking skipped:", e);
+      }
+    }
+
+    async function trackDownloadClick(platform) {
+      try {
+        const update = {
+          downloadClicks: increment(1),
+          updatedAt: serverTimestamp()
+        };
+        if (platform === "android") update.androidClicks = increment(1);
+        if (platform === "ios") update.iosClicks = increment(1);
+        await setDoc(doc(db, "growth_stats", "summary"), update, { merge: true });
+
+        if (parsed.shareId) {
+          await setDoc(doc(db, "share_links", parsed.shareId), {
+            shareId: parsed.shareId,
+            designId: parsed.designId || (parsed.colorCode ? `jotun_${parsed.colorCode}` : "general"),
+            channel: parsed.source.key,
+            clicks: increment(1),
+            published: true,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        }
+      } catch (e) {
+        console.warn("Download click tracking skipped:", e);
+      }
+    }
+
+    configureDeviceUI();
+    loadDesignOrColorPreview();
+    trackLandingVisit();
+  </script>
+</body>
+</html>

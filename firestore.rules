@@ -1,0 +1,377 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwnerOrGuestWrite(data) {
+      return (isSignedIn() && data.userId == request.auth.uid) ||
+             (!isSignedIn() && data.userId == 'guest');
+    }
+
+    function isBoundedCreateCounter(data, field) {
+      return !(field in data) || (data[field] is int && data[field] >= 0 && data[field] <= 1);
+    }
+
+    function isBoundedStepCounter(oldData, newData, field) {
+      return !(field in newData) || (
+        newData[field] is int &&
+        newData[field] >= oldData.get(field, 0) &&
+        newData[field] <= oldData.get(field, 0) + 1
+      );
+    }
+
+    function isValidCalculatorLead(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+             data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20 &&
+             data.areaSqm is number && data.areaSqm > 0 && data.areaSqm <= 10000 &&
+             (!('finishTier' in data) || (data.finishTier is string && data.finishTier.size() <= 40)) &&
+             (!('workType' in data) || (data.workType is string && data.workType.size() <= 60)) &&
+             (!('kitchensCount' in data) || (data.kitchensCount is int && data.kitchensCount >= 0 && data.kitchensCount <= 50)) &&
+             (!('bathroomsCount' in data) || (data.bathroomsCount is int && data.bathroomsCount >= 0 && data.bathroomsCount <= 50)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             (!('attributionSource' in data) || (data.attributionSource is string && data.attributionSource.size() <= 40)) &&
+             (!('referredDesignId' in data) || (data.referredDesignId is string && data.referredDesignId.size() <= 128)) &&
+             data.materialsSummary is string && data.materialsSummary.size() >= 1 && data.materialsSummary.size() <= 1500 &&
+             data.status in ['pending', 'reviewed', 'in_progress', 'completed'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidInspectionOrder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+             data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20 &&
+             (!('address' in data) || (data.address is string && data.address.size() <= 150)) &&
+             (!('serviceType' in data) || (data.serviceType is string && data.serviceType.size() <= 100)) &&
+             (!('finishTier' in data) || (data.finishTier is string && data.finishTier.size() <= 40)) &&
+             (!('workType' in data) || (data.workType is string && data.workType.size() <= 60)) &&
+             (!('kitchensCount' in data) || (data.kitchensCount is int && data.kitchensCount >= 0 && data.kitchensCount <= 50)) &&
+             (!('bathroomsCount' in data) || (data.bathroomsCount is int && data.bathroomsCount >= 0 && data.bathroomsCount <= 50)) &&
+             data.areaSqm is number && data.areaSqm > 0 && data.areaSqm <= 10000 &&
+             (!('colorCode' in data) || (data.colorCode is string && data.colorCode.size() <= 80)) &&
+             (!('preferredDate' in data) || (data.preferredDate is string && data.preferredDate.size() <= 60)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             (!('attributionSource' in data) || (data.attributionSource is string && data.attributionSource.size() <= 40)) &&
+             (!('referredDesignId' in data) || (data.referredDesignId is string && data.referredDesignId.size() <= 128)) &&
+             data.status in ['pending', 'reviewed', 'in_progress', 'completed'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidOrderTracking(data) {
+      return data.orderId is string && data.orderId.size() >= 1 && data.orderId.size() <= 128 &&
+             (!('serviceType' in data) || (data.serviceType is string && data.serviceType.size() <= 100)) &&
+             (!('finishTier' in data) || (data.finishTier is string && data.finishTier.size() <= 40)) &&
+             data.areaSqm is number && data.areaSqm > 0 && data.areaSqm <= 10000 &&
+             data.status in ['pending', 'reviewed', 'in_progress', 'completed'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidGrowthSummaryCreate(data) {
+      return isBoundedCreateCounter(data, 'landingVisits') &&
+             isBoundedCreateCounter(data, 'uniqueLandingVisitors') &&
+             isBoundedCreateCounter(data, 'downloadClicks') &&
+             isBoundedCreateCounter(data, 'androidClicks') &&
+             isBoundedCreateCounter(data, 'iosClicks') &&
+             isBoundedCreateCounter(data, 'desktopViews') &&
+             isBoundedCreateCounter(data, 'totalShares') &&
+             isBoundedCreateCounter(data, 'deepLinkOpens') &&
+             isBoundedCreateCounter(data, 'deferredInstalls') &&
+             isBoundedCreateCounter(data, 'newRegistrations') &&
+             isBoundedCreateCounter(data, 'serviceRequests') &&
+             isBoundedCreateCounter(data, 'sourceWhatsapp') &&
+             isBoundedCreateCounter(data, 'sourceFacebook') &&
+             isBoundedCreateCounter(data, 'sourceInstagram') &&
+             isBoundedCreateCounter(data, 'sourceTiktok') &&
+             isBoundedCreateCounter(data, 'sourceGoogle') &&
+             isBoundedCreateCounter(data, 'sourceWeb') &&
+             isBoundedCreateCounter(data, 'sourceShare') &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidGrowthSummaryUpdate(oldData, newData) {
+      return isBoundedStepCounter(oldData, newData, 'landingVisits') &&
+             isBoundedStepCounter(oldData, newData, 'uniqueLandingVisitors') &&
+             isBoundedStepCounter(oldData, newData, 'downloadClicks') &&
+             isBoundedStepCounter(oldData, newData, 'androidClicks') &&
+             isBoundedStepCounter(oldData, newData, 'iosClicks') &&
+             isBoundedStepCounter(oldData, newData, 'desktopViews') &&
+             isBoundedStepCounter(oldData, newData, 'totalShares') &&
+             isBoundedStepCounter(oldData, newData, 'deepLinkOpens') &&
+             isBoundedStepCounter(oldData, newData, 'deferredInstalls') &&
+             isBoundedStepCounter(oldData, newData, 'newRegistrations') &&
+             isBoundedStepCounter(oldData, newData, 'serviceRequests') &&
+             isBoundedStepCounter(oldData, newData, 'sourceWhatsapp') &&
+             isBoundedStepCounter(oldData, newData, 'sourceFacebook') &&
+             isBoundedStepCounter(oldData, newData, 'sourceInstagram') &&
+             isBoundedStepCounter(oldData, newData, 'sourceTiktok') &&
+             isBoundedStepCounter(oldData, newData, 'sourceGoogle') &&
+             isBoundedStepCounter(oldData, newData, 'sourceWeb') &&
+             isBoundedStepCounter(oldData, newData, 'sourceShare') &&
+             newData.updatedAt is timestamp && newData.updatedAt <= request.time;
+    }
+
+    function isValidDesignStats(data, idParam) {
+      return data.designId is string && data.designId == idParam &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.shareCount is int && data.shareCount >= 0 &&
+             data.openCount is int && data.openCount >= 0 &&
+             data.requestCount is int && data.requestCount >= 0 &&
+             data.published == true &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidShareLink(data, idParam) {
+      return data.shareId is string && data.shareId == idParam &&
+             data.designId is string && isValidId(data.designId) &&
+             data.designTitle is string && data.designTitle.size() >= 1 && data.designTitle.size() <= 160 &&
+             data.channel is string && data.channel.size() >= 1 && data.channel.size() <= 40 &&
+             data.clicks is int && data.clicks >= 0 &&
+             data.installs is int && data.installs >= 0 &&
+             data.published == true &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidClientReview(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 80 &&
+             (!('areaLocation' in data) || (data.areaLocation is string && data.areaLocation.size() <= 80)) &&
+             (!('serviceType' in data) || (data.serviceType is string && data.serviceType.size() <= 100)) &&
+             data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+             data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 600 &&
+             data.published is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidCustomerFeedback(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 80 &&
+             data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20 &&
+             data.type in ['complaint', 'suggestion'] &&
+             data.message is string && data.message.size() >= 5 && data.message.size() <= 1000 &&
+             data.status in ['pending', 'reviewed'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /jotun_colors/{colorId} {
+      allow get: if isValidId(colorId) && existing().published == true;
+      allow list: if resource.data.published == true;
+      allow create, update, delete: if false;
+    }
+
+    match /gallery/{projectId} {
+      allow get: if isValidId(projectId) && existing().published == true;
+      allow list: if resource.data.published == true;
+      allow create, update, delete: if false;
+    }
+
+    match /portfolio/{projectId} {
+      allow get: if isValidId(projectId) && existing().published == true;
+      allow list: if resource.data.published == true;
+      allow create, update, delete: if false;
+    }
+
+    match /calculator_leads/{leadId} {
+      allow get: if isSignedIn() && isValidId(leadId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(leadId) &&
+                       isOwnerOrGuestWrite(incoming()) &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll(['userId', 'customerName', 'phone', 'areaSqm', 'materialsSummary', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'customerName', 'phone', 'areaSqm', 'finishTier', 'workType', 'kitchensCount', 'bathroomsCount', 'notes', 'attributionSource', 'referredDesignId', 'materialsSummary', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidCalculatorLead(incoming());
+      allow update: if isSignedIn() &&
+                       isValidId(leadId) &&
+                       isValidCalculatorLead(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().status == existing().status &&
+                       existing().status != 'completed' &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['customerName', 'phone', 'notes', 'updatedAt']);
+      allow delete: if isSignedIn() && isValidId(leadId) && existing().userId == request.auth.uid;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(orderId) &&
+                       isOwnerOrGuestWrite(incoming()) &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll(['userId', 'customerName', 'phone', 'areaSqm', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'customerName', 'phone', 'address', 'serviceType', 'finishTier', 'workType', 'kitchensCount', 'bathroomsCount', 'areaSqm', 'colorCode', 'preferredDate', 'notes', 'attributionSource', 'referredDesignId', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidInspectionOrder(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(orderId) && existing().userId == request.auth.uid;
+    }
+
+    match /order_tracking/{trackingId} {
+      allow get: if isValidId(trackingId) && trackingId.matches('^track_[0-9]{8,20}$');
+      allow list: if false;
+      allow create, update: if isValidId(trackingId) &&
+                               trackingId.matches('^track_[0-9]{8,20}$') &&
+                               incoming().status == 'pending' &&
+                               incoming().keys().hasAll(['orderId', 'areaSqm', 'status', 'createdAt', 'updatedAt']) &&
+                               incoming().keys().hasOnly(['orderId', 'serviceType', 'finishTier', 'areaSqm', 'status', 'createdAt', 'updatedAt']) &&
+                               isValidOrderTracking(incoming());
+      allow delete: if false;
+    }
+
+    match /analytics/{docId} {
+      allow get: if docId == 'visitorStats';
+      allow list: if false;
+      allow create: if docId == 'visitorStats' &&
+                       incoming().keys().hasAll(['totalVisits', 'uniqueVisitors', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['totalVisits', 'uniqueVisitors', 'updatedAt']) &&
+                       incoming().totalVisits == 1 &&
+                       incoming().uniqueVisitors == 1 &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+      allow update: if docId == 'visitorStats' &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'uniqueVisitors', 'updatedAt']) &&
+                       incoming().totalVisits is number &&
+                       incoming().uniqueVisitors is number &&
+                       (
+                         (('totalVisits' in existing()) && existing().totalVisits is number && incoming().totalVisits == existing().totalVisits + 1) ||
+                         ((!('totalVisits' in existing()) || !(existing().totalVisits is number)) && incoming().totalVisits == 1)
+                       ) &&
+                       (
+                         (('uniqueVisitors' in existing()) && existing().uniqueVisitors is number &&
+                           (incoming().uniqueVisitors == existing().uniqueVisitors || incoming().uniqueVisitors == existing().uniqueVisitors + 1)) ||
+                         ((!('uniqueVisitors' in existing()) || !(existing().uniqueVisitors is number)) && incoming().uniqueVisitors in [0, 1])
+                       ) &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+      allow delete: if false;
+    }
+
+    match /growth_stats/{docId} {
+      allow get: if docId == 'summary';
+      allow list: if false;
+      allow create: if docId == 'summary' &&
+                       incoming().keys().hasAll(['updatedAt']) &&
+                       incoming().keys().hasOnly([
+                         'landingVisits', 'uniqueLandingVisitors', 'downloadClicks',
+                         'androidClicks', 'iosClicks', 'desktopViews',
+                         'totalShares', 'deepLinkOpens', 'deferredInstalls',
+                         'newRegistrations', 'serviceRequests',
+                         'sourceWhatsapp', 'sourceFacebook', 'sourceInstagram',
+                         'sourceTiktok', 'sourceGoogle', 'sourceWeb', 'sourceShare',
+                         'updatedAt'
+                       ]) &&
+                       isValidGrowthSummaryCreate(incoming());
+      allow update: if docId == 'summary' &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'landingVisits', 'uniqueLandingVisitors', 'downloadClicks',
+                         'androidClicks', 'iosClicks', 'desktopViews',
+                         'totalShares', 'deepLinkOpens', 'deferredInstalls',
+                         'newRegistrations', 'serviceRequests',
+                         'sourceWhatsapp', 'sourceFacebook', 'sourceInstagram',
+                         'sourceTiktok', 'sourceGoogle', 'sourceWeb', 'sourceShare',
+                         'updatedAt'
+                       ]) &&
+                       isValidGrowthSummaryUpdate(existing(), incoming());
+      allow delete: if false;
+    }
+
+    match /design_stats/{designId} {
+      allow get: if isValidId(designId) && existing().published == true;
+      allow list: if resource.data.published == true;
+      allow create: if isValidId(designId) &&
+                       incoming().keys().hasAll(['designId', 'title', 'shareCount', 'openCount', 'requestCount', 'published', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['designId', 'title', 'shareCount', 'openCount', 'requestCount', 'published', 'updatedAt']) &&
+                       incoming().shareCount in [0, 1] &&
+                       incoming().openCount in [0, 1] &&
+                       incoming().requestCount in [0, 1] &&
+                       isValidDesignStats(incoming(), designId);
+      allow update: if isValidId(designId) &&
+                       isValidDesignStats(incoming(), designId) &&
+                       incoming().designId == existing().designId &&
+                       incoming().published == existing().published &&
+                       isBoundedStepCounter(existing(), incoming(), 'shareCount') &&
+                       isBoundedStepCounter(existing(), incoming(), 'openCount') &&
+                       isBoundedStepCounter(existing(), incoming(), 'requestCount') &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'shareCount', 'openCount', 'requestCount', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /share_links/{shareId} {
+      allow get: if isValidId(shareId) && existing().published == true;
+      allow list: if resource.data.published == true;
+      allow create: if isValidId(shareId) &&
+                       incoming().keys().hasAll(['shareId', 'designId', 'designTitle', 'channel', 'clicks', 'installs', 'published', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['shareId', 'designId', 'designTitle', 'channel', 'clicks', 'installs', 'published', 'createdAt', 'updatedAt']) &&
+                       incoming().clicks == 0 &&
+                       incoming().installs == 0 &&
+                       isValidShareLink(incoming(), shareId);
+      allow update: if isValidId(shareId) &&
+                       isValidShareLink(incoming(), shareId) &&
+                       incoming().shareId == existing().shareId &&
+                       incoming().designId == existing().designId &&
+                       incoming().channel == existing().channel &&
+                       incoming().published == existing().published &&
+                       incoming().createdAt == existing().createdAt &&
+                       isBoundedStepCounter(existing(), incoming(), 'clicks') &&
+                       isBoundedStepCounter(existing(), incoming(), 'installs') &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['clicks', 'installs', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().published == true || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if resource.data.published == true;
+      allow create: if isValidId(reviewId) &&
+                       isOwnerOrGuestWrite(incoming()) &&
+                       incoming().published == true &&
+                       incoming().keys().hasAll(['userId', 'clientName', 'rating', 'comment', 'published', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'clientName', 'areaLocation', 'serviceType', 'rating', 'comment', 'published', 'createdAt']) &&
+                       isValidClientReview(incoming());
+      allow update, delete: if isSignedIn() && isValidId(reviewId) && existing().userId == request.auth.uid;
+    }
+
+    match /complaints/{complaintId} {
+      allow get: if isSignedIn() && isValidId(complaintId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(complaintId) &&
+                       isOwnerOrGuestWrite(incoming()) &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll(['userId', 'senderName', 'phone', 'type', 'message', 'status', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'senderName', 'phone', 'type', 'message', 'status', 'createdAt']) &&
+                       isValidCustomerFeedback(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(complaintId) && existing().userId == request.auth.uid;
+    }
+
+    match /feedback/{feedbackId} {
+      allow get: if isSignedIn() && isValidId(feedbackId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(feedbackId) &&
+                       isOwnerOrGuestWrite(incoming()) &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll(['userId', 'senderName', 'phone', 'type', 'message', 'status', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'senderName', 'phone', 'type', 'message', 'status', 'createdAt']) &&
+                       isValidCustomerFeedback(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(feedbackId) && existing().userId == request.auth.uid;
+    }
+  }
+}

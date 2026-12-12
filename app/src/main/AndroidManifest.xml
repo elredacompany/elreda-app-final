@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.facebook.katana" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ElRedaPaints">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.ElRedaPaints">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Android App Links (HTTPS smart design & campaign URLs) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="elreda-paints.web.app" android:pathPrefix="/d" />
+                <data android:scheme="https" android:host="elreda-paints.web.app" android:pathPrefix="/design" />
+                <data android:scheme="https" android:host="elreda-paints.web.app" android:pathPrefix="/share" />
+                <data android:scheme="https" android:host="elreda-paints.web.app" android:pathPrefix="/color" />
+                <data android:scheme="https" android:host="elreda-paints.web.app" android:pathPrefix="/open" />
+                <data android:scheme="https" android:host="elreda-paints.firebaseapp.com" android:pathPrefix="/d" />
+                <data android:scheme="https" android:host="elreda-paints.firebaseapp.com" android:pathPrefix="/design" />
+                <data android:scheme="https" android:host="elreda-paints.firebaseapp.com" android:pathPrefix="/share" />
+            </intent-filter>
+
+            <!-- Custom scheme fallback for direct app invocation from smart web landing page -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="elreda" android:host="d" />
+                <data android:scheme="elreda" android:host="design" />
+                <data android:scheme="elreda" android:host="share" />
+                <data android:scheme="elreda" android:host="color" />
+                <data android:scheme="elreda" android:host="open" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

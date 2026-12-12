@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">الرضا للدهانات</string>
+    <string name="company_full_name">شركة الرضا للدهانات والديكور</string>
+    <string name="company_tagline">فخامة التشطيب الهندسي وألوان جوتن الأصلية</string>
+    <string name="company_intro_statement">تنفيذ وتجديد كافة أعمال الدهانات والديكورات، بدءاً من إحياء الكلاسيكيات العريقة وصولاً إلى أحدث صيحات التصميم العصري بأعلى معايير الجودة.</string>
+    <string name="sign_in_with_google">تسجيل الدخول عبر Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="home_welcome_title">أهلاً بك في شركة الرضا</string>
+    <string name="home_welcome_subtitle">نحول مساحتك إلى تحفة معمارية بإشراف فريقنا الهندسي المتخصص</string>
+    <string name="nav_smart_advisor">المستشار الذكي</string>
+    <string name="nav_calculator">حاسبة المواد</string>
+    <string name="nav_catalog">كتالوج الألوان</string>
+    <string name="nav_gallery">معرض الأعمال</string>
+    <string name="nav_contact">تواصل معنا</string>
+    <string name="contact_phone">01115134295</string>
+    <string name="calculate_button">احسب</string>
+    <string name="send_message">إرسال</string>
+    <string name="back">رجوع</string>
+</resources>

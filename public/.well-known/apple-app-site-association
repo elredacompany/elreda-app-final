@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "YOUR_APPLE_TEAM_ID.com.aistudio.elredapaints.xkqmvz"
+        ],
+        "components": [
+          { "/": "/d/*" },
+          { "/": "/design/*" },
+          { "/": "/share/*" },
+          { "/": "/color/*" },
+          { "/": "/open/*" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.elredapaints.xkqmvz",
+      "sha256_cert_fingerprints": [
+        "AC:55:91:1A:DD:0B:C0:AB:84:D9:88:BA:18:00:88:EF:4F:2B:96:D3:18:3F:B7:2A:8D:34:53:86:8E:9F:50:FB"
+      ]
+    }
+  }
+]

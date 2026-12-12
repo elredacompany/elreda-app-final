@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "JotunColor": {
+      "title": "JotunColor",
+      "description": "Jotun paint color catalog entry",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string", "description": "Arabic color name" },
+        "nameEn": { "type": "string", "description": "English color name" },
+        "code": { "type": "string", "description": "Official Jotun color code" },
+        "hex": { "type": "string", "description": "Hex color code fallback" },
+        "imageUrl": { "type": "string", "description": "Primary real color image URL" },
+        "category": { "type": "string", "description": "Color family category in Arabic" },
+        "finishType": { "type": "string", "description": "Recommended Jotun product finish" },
+        "description": { "type": "string", "description": "Usage notes" },
+        "theme": { "type": "string", "description": "Optional Journeys 2027 collection theme name" },
+        "published": { "type": "boolean", "description": "Visibility flag for catalog queries" }
+      },
+      "required": ["nameAr", "nameEn", "code", "hex", "category", "published"]
+    },
+    "GalleryProject": {
+      "title": "GalleryProject",
+      "description": "Completed painting and interior decor project showcase",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title in Arabic" },
+        "description": { "type": "string", "description": "Project details and materials used" },
+        "location": { "type": "string", "description": "City or district" },
+        "category": { "type": "string", "description": "Decor category" },
+        "materialName": { "type": "string", "description": "Material specification name" },
+        "imageUrl": { "type": "string", "description": "Remote image URL" },
+        "colorCode": { "type": "string", "description": "Primary Jotun color used" },
+        "areaSqm": { "type": "string", "description": "Project area" },
+        "badgeText": { "type": "string", "description": "Verification badge label" },
+        "published": { "type": "boolean", "description": "Visibility flag for portfolio queries" }
+      },
+      "required": ["title", "description", "category", "published"]
+    },
+    "CalculatorLead": {
+      "title": "CalculatorLead",
+      "description": "Customer material calculation and site inspection request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated owner UID" },
+        "customerName": { "type": "string", "description": "Customer full name" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "areaSqm": { "type": "number", "description": "Floor area in square meters" },
+        "finishTier": { "type": "string", "description": "Selected finishing tier (اقتصادي / لوكس / سوبر لوكس)" },
+        "workType": { "type": "string", "description": "Requested work type (دهانات فقط / دهانات وسيراميك / سيراميك فقط)" },
+        "kitchensCount": { "type": "integer", "description": "Number of kitchens (ceramic walls excluded, ceiling painted)" },
+        "bathroomsCount": { "type": "integer", "description": "Number of bathrooms (ceramic walls excluded, ceiling painted)" },
+        "notes": { "type": "string", "description": "Optional project notes" },
+        "attributionSource": { "type": "string", "description": "Normalized campaign source (whatsapp, facebook, instagram, tiktok, google, web, share)" },
+        "referredDesignId": { "type": "string", "description": "Optional referred design ID" },
+        "materialsSummary": { "type": "string", "description": "Calculated material quantities summary" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "in_progress", "completed"],
+          "description": "Request status"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "customerName", "phone", "areaSqm", "materialsSummary", "status", "createdAt", "updatedAt"]
+    },
+    "InspectionOrder": {
+      "title": "InspectionOrder",
+      "description": "Site inspection or similar project execution order",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated owner UID" },
+        "customerName": { "type": "string", "description": "Customer full name" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "address": { "type": "string", "description": "Project site address" },
+        "serviceType": { "type": "string", "description": "Requested service type" },
+        "finishTier": { "type": "string", "description": "Selected finishing tier" },
+        "workType": { "type": "string", "description": "Requested work type (دهانات فقط / دهانات وسيراميك / سيراميك فقط)" },
+        "kitchensCount": { "type": "integer", "description": "Number of kitchens" },
+        "bathroomsCount": { "type": "integer", "description": "Number of bathrooms" },
+        "areaSqm": { "type": "number", "description": "Approximate floor area" },
+        "colorCode": { "type": "string", "description": "Optional selected Jotun color code" },
+        "preferredDate": { "type": "string", "description": "Optional preferred inspection date" },
+        "notes": { "type": "string", "description": "Additional order details" },
+        "attributionSource": { "type": "string", "description": "Normalized campaign source" },
+        "referredDesignId": { "type": "string", "description": "Optional referred design ID" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "in_progress", "completed"],
+          "description": "Order status"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "phone", "areaSqm", "status", "createdAt", "updatedAt"]
+    },
+    "OrderTrackingInfo": {
+      "title": "OrderTrackingInfo",
+      "description": "Non-PII order status lookup projection keyed by normalized phone",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "description": "Associated order ID" },
+        "serviceType": { "type": "string", "description": "Requested service type" },
+        "finishTier": { "type": "string", "description": "Selected finishing tier" },
+        "areaSqm": { "type": "number", "description": "Approximate floor area" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "in_progress", "completed"],
+          "description": "Order execution status"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "areaSqm", "status", "createdAt", "updatedAt"]
+    },
+    "VisitorStats": {
+      "title": "VisitorStats",
+      "description": "App visitor analytics document",
+      "type": "object",
+      "properties": {
+        "totalVisits": { "type": "integer", "description": "Total visit count" },
+        "uniqueVisitors": { "type": "integer", "description": "Unique visitor count" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalVisits", "uniqueVisitors", "updatedAt"]
+    },
+    "GrowthSummary": {
+      "title": "GrowthSummary",
+      "description": "Aggregate non-PII viral growth, smart landing, platform, and channel attribution counters",
+      "type": "object",
+      "properties": {
+        "landingVisits": { "type": "integer" },
+        "uniqueLandingVisitors": { "type": "integer" },
+        "downloadClicks": { "type": "integer" },
+        "androidClicks": { "type": "integer" },
+        "iosClicks": { "type": "integer" },
+        "desktopViews": { "type": "integer" },
+        "totalShares": { "type": "integer" },
+        "deepLinkOpens": { "type": "integer" },
+        "deferredInstalls": { "type": "integer" },
+        "newRegistrations": { "type": "integer" },
+        "serviceRequests": { "type": "integer" },
+        "sourceWhatsapp": { "type": "integer" },
+        "sourceFacebook": { "type": "integer" },
+        "sourceInstagram": { "type": "integer" },
+        "sourceTiktok": { "type": "integer" },
+        "sourceGoogle": { "type": "integer" },
+        "sourceWeb": { "type": "integer" },
+        "sourceShare": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "DesignStats": {
+      "title": "DesignStats",
+      "description": "Per-design non-PII share, open, and request counters",
+      "type": "object",
+      "properties": {
+        "designId": { "type": "string" },
+        "title": { "type": "string" },
+        "shareCount": { "type": "integer" },
+        "openCount": { "type": "integer" },
+        "requestCount": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["designId", "title", "shareCount", "openCount", "requestCount", "published", "updatedAt"]
+    },
+    "ShareLinkRecord": {
+      "title": "ShareLinkRecord",
+      "description": "Individual tracked share link performance record (non-PII)",
+      "type": "object",
+      "properties": {
+        "shareId": { "type": "string" },
+        "designId": { "type": "string" },
+        "designTitle": { "type": "string" },
+        "channel": { "type": "string" },
+        "clicks": { "type": "integer" },
+        "installs": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareId", "designId", "designTitle", "channel", "clicks", "installs", "published", "createdAt", "updatedAt"]
+    },
+    "ClientReview": {
+      "title": "ClientReview",
+      "description": "Client testimonial and rating",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated author UID" },
+        "clientName": { "type": "string", "description": "Client name" },
+        "areaLocation": { "type": "string", "description": "District or city" },
+        "serviceType": { "type": "string", "description": "Service executed" },
+        "rating": { "type": "integer", "description": "Rating 1..5" },
+        "comment": { "type": "string", "description": "Review text" },
+        "published": { "type": "boolean", "description": "Published flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "clientName", "rating", "comment", "published", "createdAt"]
+    },
+    "CustomerComplaint": {
+      "title": "CustomerComplaint",
+      "description": "Customer complaints and suggestions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated author UID" },
+        "senderName": { "type": "string", "description": "Sender name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "type": { "type": "string", "enum": ["complaint", "suggestion"], "description": "Feedback category" },
+        "message": { "type": "string", "description": "Feedback body" },
+        "status": { "type": "string", "enum": ["pending", "reviewed"], "description": "Ticket status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "senderName", "phone", "type", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/jotun_colors/{colorId}": {
+      "schema": { "$ref": "#/entities/JotunColor" },
+      "description": "Published Jotun paint colors catalog"
+    },
+    "/gallery/{projectId}": {
+      "schema": { "$ref": "#/entities/GalleryProject" },
+      "description": "Published completed painting and decor projects"
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/GalleryProject" },
+      "description": "Published portfolio showcase projects"
+    },
+    "/calculator_leads/{leadId}": {
+      "schema": { "$ref": "#/entities/CalculatorLead" },
+      "description": "Per-user material calculation and inspection booking requests"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/InspectionOrder" },
+      "description": "Per-user site inspection and execution orders"
+    },
+    "/order_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/OrderTrackingInfo" },
+      "description": "Non-PII order status tracking documents keyed by track_<phoneDigits>"
+    },
+    "/analytics/{docId}": {
+      "schema": { "$ref": "#/entities/VisitorStats" },
+      "description": "Visitor statistics counters"
+    },
+    "/growth_stats/{docId}": {
+      "schema": { "$ref": "#/entities/GrowthSummary" },
+      "description": "Aggregate non-PII viral growth, smart link, and channel attribution counters"
+    },
+    "/design_stats/{designId}": {
+      "schema": { "$ref": "#/entities/DesignStats" },
+      "description": "Per-design share, deep-link open, and request counters"
+    },
+    "/share_links/{shareId}": {
+      "schema": { "$ref": "#/entities/ShareLinkRecord" },
+      "description": "Tracked smart share link records per share action"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ClientReview" },
+      "description": "Published client reviews"
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/CustomerComplaint" },
+      "description": "Per-user complaints and suggestions"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/CustomerComplaint" },
+      "description": "Legacy customer feedback collection"
+    }
+  }
+}

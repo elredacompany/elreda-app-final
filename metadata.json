@@ -1,0 +1,6 @@
+{
+  "name": "الرضا للدهانات",
+  "description": "تطبيق شركة الرضا للدهانات والديكور: المستشار الهندسي الذكي، حاسبة المواد، كتالوج ألوان جوتن، ومعرض الأعمال.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

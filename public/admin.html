@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحليلات الانتشار والحملات — شركة الرضا للدهانات والديكور</title>
+  <style>
+    :root {
+      --copper: #8d4c21;
+      --copper-light: #c87a3e;
+      --bg: #faf8f6;
+      --surface: #ffffff;
+      --border: #e7dfd6;
+      --ink: #1d1916;
+      --muted: #61564e;
+      --emerald: #137333;
+      --emerald-bg: #e6f4ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(200, 122, 62, 0.35);
+      object-fit: cover;
+      background: #fff;
+    }
+    .brand h1 {
+      font-size: 1.08rem;
+      margin: 0;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--copper);
+      font-weight: 700;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--copper), var(--copper-light));
+      color: #fff;
+      border: none;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .spotlight {
+      background: linear-gradient(135deg, #fff9f3, #ffffff);
+      border: 1px solid rgba(200, 122, 62, 0.4);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .spotlight-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .spotlight-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--copper);
+    }
+    .live-pill {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--copper);
+      font-weight: 700;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 12px;
+    }
+    .channel-row {
+      margin-bottom: 10px;
+    }
+    .channel-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-bg {
+      height: 8px;
+      background: #f1ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--copper), var(--copper-light));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid #f1ece6;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .builder-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    select, input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      min-width: 180px;
+      flex: 1;
+    }
+    .url-preview {
+      direction: ltr;
+      text-align: left;
+      background: #f7f5f2;
+      border: 1px dashed var(--copper-light);
+      padding: 12px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/assets/aistudio/alreda_app_icon_512_bb62a0ef.png" alt="شعار شركة الرضا" />
+        <div>
+          <h1>لوحة تحليلات الانتشار والحملات</h1>
+          <p>شركة الرضا للدهانات والديكور — بيانات حية من Firestore</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="live-pill" id="connectionStatus">متصل مباشرة بـ elreda-paints</span>
+        <a class="btn" href="/">صفحة التحميل الذكية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="spotlight">
+      <div>
+        <div class="spotlight-title">أفضل مصدر زيارات حتى الآن</div>
+        <div class="spotlight-value" id="bestChannelValue">جاري التحميل...</div>
+      </div>
+      <div class="kpi-sub" id="lastUpdatedText">كل العدادات حقيقية وتبدأ من 0 بدون أي بيانات وهمية</div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">زيارات صفحة التحميل الذكية</div>
+        <div class="kpi-value" id="kpiLandingVisits">0</div>
+        <div class="kpi-sub">الزوار الفريدون: <span id="kpiUniqueLanding">0</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">نقرات تحميل التطبيق</div>
+        <div class="kpi-value" id="kpiDownloadClicks">0</div>
+        <div class="kpi-sub">أندرويد <span id="kpiAndroid">0</span> • آيفون <span id="kpiIos">0</span> • كمبيوتر <span id="kpiDesktop">0</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">زيارات داخل التطبيق</div>
+        <div class="kpi-value" id="kpiAppVisits">0</div>
+        <div class="kpi-sub">مستخدمون فريدون: <span id="kpiAppUnique">0</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">المشاركات والروابط الذكية</div>
+        <div class="kpi-value" id="kpiTotalShares">0</div>
+        <div class="kpi-sub">فتح مباشر <span id="kpiDeepOpens">0</span> • تثبيت مؤجل <span id="kpiDeferred">0</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">الحسابات الجديدة المحوّلة</div>
+        <div class="kpi-value" id="kpiRegistrations">0</div>
+        <div class="kpi-sub">طلبات المعاينة والخدمات: <span id="kpiServiceReqs">0</span></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>أداء القنوات التسويقية ومصادر الزيارات</h2>
+        <div id="channelsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>مولّد روابط الحملات الموحدة (السوشيال والإعلانات)</h2>
+        <div class="builder-row">
+          <select id="campaignSource">
+            <option value="facebook">Facebook (فيسبوك)</option>
+            <option value="instagram">Instagram (إنستجرام)</option>
+            <option value="tiktok">TikTok (تيك توك)</option>
+            <option value="whatsapp">WhatsApp (واتساب)</option>
+            <option value="google">Google (جوجل)</option>
+            <option value="web">Web (الموقع الرئيسي)</option>
+          </select>
+          <select id="campaignDesign">
+            <option value="">رابط التحميل العام للتطبيق</option>
+            <option value="chipboard-reda-cropped-2026">شيبورد - تنفيذ الرضا</option>
+            <option value="paint-reception-reda-real-2026">ريسبشن - تنفيذ الرضا</option>
+            <option value="wood-marble-combo-reda-1">بديل خشب ورخام - الرضا</option>
+            <option value="paint-reception-breeze-0552">ريسبشن بلون البريز 0552</option>
+            <option value="paint-breeze-finish-0552">دهان بلون بريز - تشطيب</option>
+            <option value="paint-wood-stone-combo-reda">توليفة دهانات وخشب وحجر</option>
+            <option value="paint-room-breeze-0552">غرفة بلون البريز 0552</option>
+            <option value="paint-screen-elegance-reda">جدار شاشة أنيق</option>
+            <option value="wood-warmth-elegance-reda">لمسة دفء مع بديل الخشب</option>
+          </select>
+          <input id="campaignName" type="text" value="elreda_2027" placeholder="اسم الحملة (اختياري)" />
+        </div>
+        <div class="url-preview" id="generatedCampaignUrl"></div>
+        <button class="btn btn-primary" type="button" id="copyCampaignBtn">نسخ رابط الحملة</button>
+        <span id="copyConfirm" style="margin-right: 10px; font-size: 0.85rem; color: var(--emerald); font-weight: 700;"></span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>الأعمال والتصاميم الأكثر مشاركة</h2>
+        <div id="designsTableWrap"></div>
+      </div>
+
+      <div class="card">
+        <h2>أحدث روابط التتبع الفردية (Share Links)</h2>
+        <div id="shareLinksTableWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD-mxhNQ7wHaqMj4CCBXFRF8sVBgMBph2Y",
+      authDomain: "elreda-paints.firebaseapp.com",
+      projectId: "elreda-paints",
+      storageBucket: "elreda-paints.firebasestorage.app",
+      appId: "1:939508204520:web:7e03fd4afa82a8577c9a5d"
+    };
+    const FIRESTORE_DATABASE_ID = "(default)";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+
+    const el = (id) => document.getElementById(id);
+
+    function renderSummary(data = {}) {
+      el("kpiLandingVisits").textContent = data.landingVisits || 0;
+      el("kpiUniqueLanding").textContent = data.uniqueLandingVisitors || 0;
+      el("kpiDownloadClicks").textContent = data.downloadClicks || 0;
+      el("kpiAndroid").textContent = data.androidClicks || 0;
+      el("kpiIos").textContent = data.iosClicks || 0;
+      el("kpiDesktop").textContent = data.desktopViews || 0;
+      el("kpiTotalShares").textContent = data.totalShares || 0;
+      el("kpiDeepOpens").textContent = data.deepLinkOpens || 0;
+      el("kpiDeferred").textContent = data.deferredInstalls || 0;
+      el("kpiRegistrations").textContent = data.newRegistrations || 0;
+      el("kpiServiceReqs").textContent = data.serviceRequests || 0;
+
+      const channels = [
+        { key: "whatsapp", label: "واتساب (WhatsApp)", count: data.sourceWhatsapp || 0 },
+        { key: "facebook", label: "فيسبوك (Facebook)", count: data.sourceFacebook || 0 },
+        { key: "instagram", label: "إنستجرام (Instagram)", count: data.sourceInstagram || 0 },
+        { key: "tiktok", label: "تيك توك (TikTok)", count: data.sourceTiktok || 0 },
+        { key: "google", label: "جوجل (Google)", count: data.sourceGoogle || 0 },
+        { key: "share", label: "مشاركات العملاء (Share)", count: data.sourceShare || 0 },
+        { key: "web", label: "الموقع / مباشر (Web)", count: data.sourceWeb || 0 }
+      ].sort((a, b) => b.count - a.count);
+
+      const best = channels[0];
+      el("bestChannelValue").textContent = best && best.count > 0
+        ? `${best.label} — ${best.count} زيارة`
+        : "لا توجد زيارات مصادر مسجلة بعد (0)";
+
+      const maxCount = Math.max(1, ...channels.map((c) => c.count));
+      el("channelsList").innerHTML = channels.map((c) => {
+        const pct = c.count === 0 ? 0 : Math.max(6, Math.round((c.count / maxCount) * 100));
+        return `
+          <div class="channel-row">
+            <div class="channel-head">
+              <span>${c.label}</span>
+              <span>${c.count}</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    onSnapshot(doc(db, "growth_stats", "summary"), (snap) => {
+      renderSummary(snap.exists() ? snap.data() : {});
+    }, (err) => {
+      el("connectionStatus").textContent = "تعذر القراءة من Firestore";
+      console.error(err);
+    });
+
+    onSnapshot(doc(db, "analytics", "visitorStats"), (snap) => {
+      const data = snap.exists() ? snap.data() : {};
+      el("kpiAppVisits").textContent = data.totalVisits || 0;
+      el("kpiAppUnique").textContent = data.uniqueVisitors || 0;
+    });
+
+    onSnapshot(query(collection(db, "design_stats"), orderBy("shareCount", "desc"), limit(15)), (snap) => {
+      if (snap.empty) {
+        el("designsTableWrap").innerHTML = '<div class="empty-msg">لا توجد مشاركات تصاميم مسجلة حتى الآن.</div>';
+        return;
+      }
+      const rows = snap.docs.map((d) => {
+        const x = d.data();
+        return `<tr>
+          <td>${escapeHtml(x.title || x.designId || d.id)}</td>
+          <td><strong>${x.shareCount || 0}</strong></td>
+          <td>${x.openCount || 0}</td>
+          <td>${x.requestCount || 0}</td>
+        </tr>`;
+      }).join("");
+      el("designsTableWrap").innerHTML = `
+        <table>
+          <thead><tr><th>التصميم</th><th>المشاركات</th><th>الفتحات</th><th>طلبات الخدمة</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    });
+
+    onSnapshot(query(collection(db, "share_links"), orderBy("createdAt", "desc"), limit(15)), (snap) => {
+      if (snap.empty) {
+        el("shareLinksTableWrap").innerHTML = '<div class="empty-msg">لا توجد روابط تتبع مسجلة حتى الآن.</div>';
+        return;
+      }
+      const rows = snap.docs.map((d) => {
+        const x = d.data();
+        return `<tr>
+          <td>${escapeHtml(x.designTitle || x.designId || "")}</td>
+          <td style="font-family:monospace">${escapeHtml(x.shareId || d.id)}</td>
+          <td>${x.clicks || 0}</td>
+          <td><strong>${x.installs || 0}</strong></td>
+        </tr>`;
+      }).join("");
+      el("shareLinksTableWrap").innerHTML = `
+        <table>
+          <thead><tr><th>التصميم</th><th>كود التتبع</th><th>النقرات</th><th>التثبيتات</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateCampaignBuilder() {
+      const src = el("campaignSource").value;
+      const designId = el("campaignDesign").value;
+      const camp = el("campaignName").value.trim();
+      const baseOrigin = window.location.origin.startsWith("http")
+        ? window.location.origin
+        : "https://elreda-paints.web.app";
+      const path = designId ? `/d/${encodeURIComponent(designId)}` : "";
+      const params = new URLSearchParams();
+      params.set("src", src);
+      if (camp) params.set("utm_campaign", camp);
+      el("generatedCampaignUrl").textContent = `${baseOrigin}${path}?${params.toString()}`;
+    }
+
+    el("campaignSource").addEventListener("change", updateCampaignBuilder);
+    el("campaignDesign").addEventListener("change", updateCampaignBuilder);
+    el("campaignName").addEventListener("input", updateCampaignBuilder);
+    el("copyCampaignBtn").addEventListener("click", async () => {
+      const url = el("generatedCampaignUrl").textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        el("copyConfirm").textContent = "تم النسخ ✓";
+        setTimeout(() => { el("copyConfirm").textContent = ""; }, 2200);
+      } catch (_) {}
+    });
+    updateCampaignBuilder();
+  </script>
+</body>
+</html>
