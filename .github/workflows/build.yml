@@ -28,8 +28,45 @@ jobs:
           grep -q "GROQ_API_KEY" .env || echo "GROQ_API_KEY=gsk_placeholder" >> .env
           grep -q "TELEGRAM_BOT_TOKEN" .env || echo "TELEGRAM_BOT_TOKEN=placeholder" >> .env
           grep -q "TELEGRAM_CHAT_ID" .env || echo "TELEGRAM_CHAT_ID=12345" >> .env
+          python3 - <<'PY'
+          import json
+          pkg = "com.aistudio.elredapaints.xkqmvz"
+          data = {
+            "project_info": {
+              "project_number": "939508204520",
+              "project_id": "elreda-paints",
+              "storage_bucket": "elreda-paints.firebasestorage.app"
+            },
+            "client": [{
+              "client_info": {
+                "mobilesdk_app_id": "1:939508204520:android:7e03fd4afa82a857",
+                "android_client_info": {"package_name": pkg}
+              },
+              "oauth_client": [
+                {
+                  "client_id": "1234567890-abcdef.apps.googleusercontent.com",
+                  "client_type": 3
+                }
+              ],
+              "api_key": [{"current_key": "AIzaSyD-mxhNQ7wHaqMj4CCBXFRF8sVBgMBph2Y"}],
+              "services": {"appinvite_service": {"other_platform_oauth_client": []}}
+            }],
+            "configuration_version": "1"
+          }
+          json.dump(data, open("app/google-services.json", "w"))
+          PY
 
-      # --- الخطوة الجديدة: إنشاء ملف debug.keystore تلقائياً ---
+      # --- الخطوة الجديدة: تعريف default_web_client_id يدوياً ---
+      - name: Create default_web_client_id resource
+        run: |
+          mkdir -p app/src/main/res/values
+          cat > app/src/main/res/values/default_web_client_id.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="default_web_client_id" translatable="false">1234567890-abcdef.apps.googleusercontent.com</string>
+          </resources>
+          EOF
+
       - name: Create debug.keystore
         run: |
           keytool -genkeypair \
